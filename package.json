@@ -4,6 +4,8 @@
   "private": true,
   "description": "Static website for Ozzy's Tree & Stump Services, Brisbane Northside.",
   "scripts": {
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "test:cloudflare": "node --test tests/cloudflare.test.mjs",
     "build:images": "node scripts/build-images.js",
     "preview": "node scripts/preview-server.js"
   },

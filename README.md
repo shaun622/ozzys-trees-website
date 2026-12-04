@@ -27,7 +27,27 @@ A fast, modern, fully static website for **Ozzy's Tree &amp; Stump Services**, B
 
 ---
 
-## Deploying to Hostinger
+## Deploying to Cloudflare Workers
+
+Run the following from the repository root using an authenticated Cloudflare Wrangler session:
+
+    npm run build:cloudflare
+    npm run test:cloudflare
+    npx wrangler@4.171.0 deploy
+
+The build copies only public files. It does not upload PHP, local configuration, photo originals or scripts. The Worker serves the same extensionless URLs, sitemap and 404 page. Its workers.dev preview is excluded from indexing.
+
+The Worker handles the quote form at /api/quote. In **Workers & Pages → ozzys-trees-website → Settings → Variables and Secrets**, add:
+
+- RESEND_API_KEY: a sending key for the verified ozzystrees.com.au domain.
+- TURNSTILE_SECRET_KEY: a production Turnstile widget secret.
+- TURNSTILE_SITE_KEY: the same widget's site key. Allow ozzystrees.com.au and, for testing, the Worker's specific workers.dev hostname.
+
+Enquiries go to info@ozzystrees.com.au from quote@ozzystrees.com.au. The form shows phone and email alternatives until it is configured. Don't use the public Turnstile test keys or commit credentials.
+
+The configuration routes all requests on the apex and www through the Worker. The Cloudflare zone must be active and those two web DNS records must be proxied. The Worker serves the site from its own assets. The web CNAME targets remain in place as a rollback path: switch them back to DNS only to return website traffic to Hostinger. Do not change the Titan MX records or any mail-related TXT records.
+
+## Deploying to Hostinger (fallback)
 
 1. In hPanel, open **File Manager** and go to `public_html` (clear out any old WordPress files first, or back them up).
 2. Upload **everything in this repo except** the `scripts/` folder and `assets/originals/` (those are build-only). The simplest way is to zip the project and use File Manager's "Upload → extract".

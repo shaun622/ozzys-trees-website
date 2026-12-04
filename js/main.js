@@ -336,7 +336,11 @@
       setStatus('', '');
       if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = 'Sending...'; }
       fetch(endpoint, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-        .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+        .then(function (r) {
+          return r.json().then(function (result) {
+            return r.ok ? result : { ok: false, message: result && result.message };
+          });
+        })
         .then(function (res) {
           if (res && (res.ok || res.success)) {
             setStatus('ok', "Thanks, your enquiry is on its way. We'll get back to you shortly. For anything urgent, call 0451 308 349.");

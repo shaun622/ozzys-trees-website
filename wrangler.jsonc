@@ -1,0 +1,27 @@
+{
+  "name": "ozzys-trees-website",
+  "account_id": "02df9c83a324bc950277c2888f50d019",
+  "compatibility_date": "2026-10-01",
+  "main": "worker/index.mjs",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "ozzystrees.com.au/*", "zone_name": "ozzystrees.com.au" },
+    { "pattern": "www.ozzystrees.com.au/*", "zone_name": "ozzystrees.com.au" }
+  ],
+  "assets": {
+    "directory": "./dist-cloudflare",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "vars": {
+    "QUOTE_FROM": "Ozzy's Website <quote@ozzystrees.com.au>",
+    "QUOTE_TO": "info@ozzystrees.com.au"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false }
+  }
+}

@@ -14,3 +14,10 @@ desktop.ini
 
 # Claude Code local workspace config
 /.claude/
+
+# Cloudflare build output and local secrets
+/dist-cloudflare/
+/dist-cloudflare-stage-*/
+/.wrangler/
+/.dev.vars*
+/.env*
